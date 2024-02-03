@@ -1,6 +1,6 @@
 Timestamps correction factors are extracted by comparing the timestamps of matched light triggers (LRO datastream) and external triggers (timestamps embedded in CRO data stream when LRO triggers).
 
-| Sample description | c1          | c2         |
+| Module # io #      | c1          | c2         |
 |--------------------|-------------|------------|
 | Module 1 io1       | -11.0742    | -1.691e-7  |
 | Module 1 io2       | -10.9233    | 5.493e-7   |          
