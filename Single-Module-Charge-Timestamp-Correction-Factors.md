@@ -7,7 +7,7 @@ Timestamps correction factors are extracted by comparing the timestamps of match
 
 1. Run light and charge reco workflow (the timestamp correction factors should all be set to 0 in `TimestampCorrector.yaml`).
 2. Run charge-light matching workflow. 
-3. Plot the difference between light event timestamp and external trigger timestamp for CL matched events (we will need the reference between light/events/data and charge/ext_trigs/data datasets). You should obtain a plot such as the one shown below (slope = c1, y-intercept = c2). Example code can be found in `global/cfs/cdirs/dune/users/kwresilo/ana/PACMAN_ts_corr.ipynb`.
+3. Plot the difference between light event timestamp and external trigger timestamp for CL matched events (we will need the reference between light/events/data and charge/ext_trigs/data datasets). You should obtain a plot such as the one shown below, where c1 = slope and c2 = y-intercept). Example code can be found in `global/cfs/cdirs/dune/users/kwresilo/ana/PACMAN_ts_corr.ipynb`.
 
 <img width="504" alt="image" src="https://github.com/DUNE/ndlar_flow/assets/68581775/ca064b32-e4af-4f4c-871b-6eaa6dd588e9">
 
