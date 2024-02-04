@@ -1,5 +1,19 @@
-Timestamps correction factors are extracted by comparing the timestamps of matched light triggers (LRO datastream) and external triggers (timestamps embedded in CRO data stream when LRO triggers).
+Correction factors are required to account for the time delay between PPS reset being sent out and the reset actually taking place.
+To obtain the correction factors, we can leverage the fact that during single module commissioning data packets, called external triggers, were embedded in the  charge read-out (CRO) datastream whenever the light read-out (LRO) triggered. Packet timestamps can then be recalculated using `ts_cor = ts_raw - c1/(1+c2)` by setting the values of `c1` and `c2` in the corresponding yaml `yamls/module{0,1,2,3}_flow/reco/charge/TimestampCorrector.yaml`.
 
+
+**Procedure:**
+Timestamps correction factors are extracted by comparing the timestamps of matched light triggers (LRO datastream) and external triggers.
+
+1. Run light and charge reco workflow (the timestamp correction factors should all be set to 0 in `TimestampCorrector.yaml`).
+2. Run charge-light matching workflow. 
+3. Plot the difference between light event timestamp and external trigger timestamp for CL matched events (we will need the reference between light/events/data and charge/ext_trigs/data datasets). You should obtain a plot such as the one shown below (slope = c1, y-intercept = c2)
+
+<img width="504" alt="image" src="https://github.com/DUNE/ndlar_flow/assets/68581775/ca064b32-e4af-4f4c-871b-6eaa6dd588e9">
+
+
+
+**Values extracted for modules 1-3:**
 | Module # io #      | c1          | c2         |
 |--------------------|-------------|------------|
 | Module 1 io1       | -11.0742    | -1.691e-7  |
